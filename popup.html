@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 540px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 12px;
+      background: #f8f9fa;
+      color: #212529;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #dee2e6;
+      gap: 8px;
+    }
+    h3 {
+      margin: 0;
+      font-size: 13px;
+      flex: 1;
+    }
+    .header-actions {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 4px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: #0d6efd;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #0b5ed7;
+    }
+    .btn-sleep {
+      background: #6f42c1;
+      color: white;
+    }
+    .btn-sleep:hover {
+      background: #59359a;
+    }
+    .btn-secondary {
+      background: #e9ecef;
+      color: #495057;
+    }
+    .btn-secondary:hover {
+      background: #dee2e6;
+    }
+    .btn-danger {
+      background: #dc3545;
+      color: white;
+    }
+    .btn-danger:hover {
+      background: #bb2d3b;
+    }
+    button:disabled {
+      background: #e9ecef !important;
+      color: #adb5bd !important;
+      cursor: not-allowed;
+    }
+
+    /* Domain Accordion Container */
+    .domain-card {
+      background: white;
+      border: 1px solid #ced4da;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .domain-header {
+      background: #e9ecef;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #212529;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      gap: 8px;
+    }
+    .domain-header:hover {
+      background: #dee2e6;
+    }
+    .domain-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+      flex: 1;
+    }
+    .arrow {
+      font-size: 10px;
+      color: #495057;
+      transition: transform 0.15s ease;
+      display: inline-block;
+      width: 12px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .domain-card.expanded .arrow {
+      transform: rotate(90deg);
+    }
+    .domain-favicon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .domain-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .domain-meta {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .domain-count {
+      font-size: 11px;
+      font-weight: 500;
+      color: #495057;
+      background: #f8f9fa;
+      padding: 2px 6px;
+      border-radius: 10px;
+      border: 1px solid #ced4da;
+    }
+    .domain-count.has-dup {
+      background: #fff3cd;
+      border-color: #ffecb5;
+      color: #664d03;
+    }
+    .btn-group-domain {
+      background: #cfe2ff;
+      color: #084298;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .btn-group-domain:hover {
+      background: #0d6efd;
+      color: white;
+    }
+    .btn-sleep-domain {
+      background: #e2d9f3;
+      color: #432874;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .btn-sleep-domain:hover {
+      background: #6f42c1;
+      color: white;
+    }
+    .btn-close-domain {
+      background: #f8d7da;
+      color: #842029;
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+    .btn-close-domain:hover {
+      background: #dc3545;
+      color: white;
+    }
+
+    /* Nội dung bên trong Domain */
+    .domain-body {
+      display: none;
+      padding: 8px;
+      background: #f8f9fa;
+      border-top: 1px solid #dee2e6;
+    }
+    .domain-card.expanded .domain-body {
+      display: block;
+    }
+
+    /* Sub-group */
+    .sub-group {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .sub-group:last-child {
+      margin-bottom: 0;
+    }
+    .sub-group-header {
+      background: #f1f3f5;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #495057;
+      word-break: break-all;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sub-group.is-dup .sub-group-header {
+      background: #fff3cd;
+      color: #664d03;
+    }
+    .tab-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-top: 1px solid #f1f3f5;
+      font-size: 12px;
+      gap: 6px;
+    }
+    .tab-item:hover {
+      background: #f8f9fa;
+    }
+    .tab-item.is-discarded .tab-title {
+      color: #868e96;
+      font-style: italic;
+    }
+    .tab-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow: hidden;
+      cursor: pointer;
+      flex: 1;
+    }
+    .tab-info img {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    .tab-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tab-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #d1e7dd;
+      color: #0f5132;
+      flex-shrink: 0;
+    }
+    .badge-dup {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #f8d7da;
+      color: #842029;
+      flex-shrink: 0;
+    }
+    .badge-sleep {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #e2d9f3;
+      color: #432874;
+      flex-shrink: 0;
+    }
+    .badge-active {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #cfe2ff;
+      color: #084298;
+      flex-shrink: 0;
+    }
+    .btn-icon {
+      background: transparent;
+      color: #6c757d;
+      padding: 2px 5px;
+      font-size: 13px;
+    }
+    .btn-icon.sleep:hover:not(:disabled) {
+      background: #e2d9f3;
+      color: #59359a;
+    }
+    .btn-icon.close:hover {
+      background: #fee2e2;
+      color: #dc3545;
+    }
+    .empty {
+      text-align: center;
+      padding: 24px 0;
+      color: #6c757d;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h3 id="summary">Đang quét...</h3>
+    <div class="header-actions">
+      <button id="groupAllBtn" class="btn-primary" title="Kéo toàn bộ tab cùng domain về cửa sổ hiện tại và thu gọn" disabled>Gom về đây</button>
+      <button id="sleepAllBtn" class="btn-sleep" title="Cho ngủ đông toàn bộ tab trong các nhóm để giải phóng RAM (trừ tab đang xem)" disabled>Ngủ đông hết</button>
+      <button id="toggleAllBtn" class="btn-secondary" disabled>Mở hết</button>
+      <button id="closeAllBtn" class="btn-danger" disabled>Đóng bản sao</button>
+    </div>
+  </div>
+  <div id="list"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
